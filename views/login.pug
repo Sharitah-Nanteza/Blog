@@ -1,0 +1,31 @@
+//- login.pug
+extends layout
+
+block content
+  .container
+    .row.justify-content-center.align-items-center(style="height: 100vh;")
+      .col-md-4
+        .card.shadow-sm
+          .card-body.p-5
+            .text-center.mb-4
+              i.fas.fa-user-lock.fa-3x.text-primary
+              h2.fw-bold.mt-2 Login
+              p.text-muted Enter your credentials to enter the blog.
+
+            form(action="/login", method="POST")
+              .mb-3
+                label.form-label(for="email") Email Address
+                input#email.form-control(type="email", name="email", placeholder="name@example.com", required)
+              
+              .mb-3
+                label.form-label(for="password") Password
+                input#password.form-control(type="password", name="password", placeholder="••••••••", required)
+              
+              .d-grid.gap-2
+                button.btn.btn-primary(type="submit") Sign In
+            
+            hr.my-4
+            
+            .text-center
+              p.small.text-muted Don't have an account? 
+                a(href="/register") Register here

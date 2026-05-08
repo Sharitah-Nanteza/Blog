@@ -1,0 +1,48 @@
+//- register.pug
+extends layout
+
+block content
+  .container
+    .row.justify-content-center.mt-5
+      .col-md-6
+        .card.shadow
+          .card-body.p-4
+            .text-center.mb-4
+              i.fas.fa-user-plus.fa-3x.text-primary
+              h2.fw-bold.mt-2 Join Blog-Master-Pro
+              p.text-muted Create your account to start writing.
+
+            form(action="/register", method="POST")
+              .row
+                .col-md-6.mb-3
+                  label.form-label First Name
+                  input.form-control(type="text", name="firstName", required)
+                .col-md-6.mb-3
+                  label.form-label Last Name
+                  input.form-control(type="text", name="lastName", required)
+              
+              .mb-3
+                label.form-label Email Address
+                input.form-control(type="email", name="email", required)
+              .mb-3
+                label.form-label Phone Number
+                input.form-control(type="phonenumber", name="phonenumber", required)
+              
+              .mb-3
+                label.form-label Password
+                input.form-control(type="password", name="password", required)
+              
+              .mb-4
+                label.form-label Role
+                select.form-select(name="role")
+                  option(value='' disabled selected) Select user role
+                  option(value="user") Author (User)
+                  option(value="admin") Admin
+              
+              .d-grid
+                button.btn.btn-primary.btn-lg(type="submit") Register Account
+            
+            hr
+            .text-center
+              p Already have an account? 
+                a(href="/login") Login here

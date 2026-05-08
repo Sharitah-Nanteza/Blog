@@ -1,0 +1,45 @@
+//- landing.pug
+extends layout
+
+block content
+  //- Main Hero Section
+  section.vh-100.d-flex.align-items-center.bg-dark.text-white
+    .container
+      .row.align-items-center
+        .col-lg-6
+          h1.display-2.fw-bold.mb-3 Blog-Master-Pro
+          p.lead.mb-5 
+            | The ultimate private space for professional storytelling. 
+            | Write, review, and publish with a streamlined approval workflow.
+          
+          .d-grid.gap-3.d-md-flex.justify-content-md-start
+            a.btn.btn-primary.btn-lg.px-4.me-md-2(href="/login") 
+              i.fas.fa-sign-in-alt.me-2
+              | Get Started
+            a.btn.btn-outline-light.btn-lg.px-4(href="/register") 
+              i.fas.fa-user-plus.me-2
+              | Create Account
+              
+        .col-lg-6.d-none.d-lg-block
+          //- A simple icon or placeholder representing a blog/writing
+          i.fas.fa-pen-nib.text-primary(style="font-size: 15rem; opacity: 0.5;")
+
+  //- Small Features Section
+  section.py-5.bg-light.text-dark
+    .container
+      .row.text-center
+        .col-md-4
+          .p-3
+            i.fas.fa-user-edit.fa-2x.mb-3.text-primary
+            h4 Authoring
+            p 3 dedicated authors can draft and submit stories.
+        .col-md-4
+          .p-3
+            i.fas.fa-user-check.fa-2x.mb-3.text-primary
+            h4 Admin Review
+            p Centralized control for approving or rejecting posts.
+        .col-md-4
+          .p-3
+            i.fas.fa-lock.fa-2x.mb-3.text-primary
+            h4 Fully Private
+            p Only authenticated members can access the feed.

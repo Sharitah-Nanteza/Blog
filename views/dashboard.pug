@@ -1,0 +1,61 @@
+//- dashboard.pug
+extends layout
+
+block content
+  nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.mb-4
+    .container
+      a.navbar-brand(href="#") Blog-Master-Pro
+      span.navbar-text.ms-auto
+        | Welcome, #{user.firstName} (#{user.role})
+        a.btn.btn-outline-danger.btn-sm.ms-3(href="/logout") Logout
+
+  .container
+    .d-flex.justify-content-between.align-items-center.mb-4
+      h2.fw-bold My Dashboard
+      if user.role === 'user'
+        a.btn.btn-primary(href="/blogs") 
+          i.fas.fa-plus.me-2
+          | Create New Blog
+
+    .row
+      if blogs.length > 0
+        each blog in blogs
+          .col-md-6.mb-4
+            .card.shadow-sm
+              .card-body
+                .d-flex.justify-content-between
+                  h5.card-title.fw-bold= blog.title
+                  //- Status Badge logic
+                  if blog.approveStatus === 'reject'
+                    span.badge.bg-danger Rejected
+                  else if blog.approveStatus === 'approve'
+                    span.badge.bg-success.text-dark Approved
+                  else
+                    span.badge.bg-warning.text-dark Pending
+
+                p.card-text.text-muted= blog.description
+                p.small.text-secondary Written on: #{blog.dateCreated.toDateString()}
+                p.small.text-secondary Written by: #{blog.author ? blog.author.firstName : 'unknown'}
+                hr
+                
+                .d-flex.justify-content-end.gap-2
+                  if user.role === 'admin'
+                    //- Admin Action Buttons
+                    form(action=`/blogs/approval/${blog._id}` method="POST")
+                      button.btn.btn-sm.btn-success(type='submit')
+                        i.fas.fa-check.me-1 
+                    form(action=`/blogs/reject/${blog._id}` method='post') 
+                      button.btn.btn-sm.btn-danger(type="submit") 
+                        i.fas.fa-times.me-1
+                        | Reject
+                    form(action=`/blogs/delete/${blog._id}` method="POST" onsubmit="return confirm('Are you sure you want to delete?')")
+                      button.btn.btn-sm.btn-danger(type="submit") 
+                        i.fas.fa-trash-alt.me-1
+                        | Delete
+                  //- else
+                  //-   //- Author Actions
+                  //-   a.btn.btn-sm.btn-outline-primary(href=`/blogs/view/${blog._id}`) View Details
+      else
+        .col-12.text-center.py-5
+          i.fas.fa-folder-open.fa-3x.text-muted.mb-3
+          p.lead.text-muted No blogs found yet.
